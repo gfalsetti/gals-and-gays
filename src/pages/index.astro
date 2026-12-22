@@ -1,0 +1,164 @@
+---
+import '@fontsource/gloock';
+import '@fontsource-variable/familjen-grotesk';
+import '../styles/global.css';
+import { site } from '../site';
+
+const og = new URL('/og.png', Astro.site);
+const campo =
+  'mt-2 block w-full rounded-lg border-2 border-vinho bg-transparent px-4 py-3 text-lg placeholder:text-vinho/70';
+const botao = 'rounded-full px-8 py-4 text-lg font-semibold transition-colors';
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{site.titulo}</title>
+    <meta name="description" content={site.descricao} />
+    <meta name="theme-color" content="#700143" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content={site.titulo} />
+    <meta property="og:description" content={site.descricao} />
+    <meta property="og:url" content={Astro.site} />
+    <meta property="og:image" content={og} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href={Astro.site} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <main>
+      <section
+        class="mx-auto grid min-h-svh max-w-[85rem] grid-rows-[1fr_auto] gap-10 px-6 pt-14 md:px-10 lg:grid-cols-[6fr_5fr] lg:grid-rows-1 lg:gap-8 lg:pt-10"
+      >
+        <div class="flex flex-col items-center justify-center gap-10 lg:items-start lg:gap-14">
+          <h1 class="w-full max-w-2xl">
+            <img src="/logo.svg" alt={site.titulo} class="w-full" />
+          </h1>
+          <div class="flex flex-col items-center gap-4 lg:flex-row lg:gap-8">
+            <a href="#ouvir" class:list={[botao, 'bg-pistache text-vinho hover:bg-white']}>Ouvir agora</a>
+            <a href="#historia" class="py-2 text-lg font-semibold underline underline-offset-4 hover:text-white">
+              Mande sua história
+            </a>
+          </div>
+        </div>
+        <img
+          src={site.foto}
+          alt={site.fotoAlt}
+          class="mx-auto max-h-[52svh] w-full self-end object-contain object-bottom lg:max-h-[86svh]"
+        />
+      </section>
+
+      <section class="bg-pistache px-6 py-20 text-vinho md:px-10 md:py-32">
+        <div class="mx-auto max-w-7xl">
+          <h2 class="font-display text-[clamp(2.75rem,8.2vw,7rem)] leading-[1.02]">
+            {site.sobreTitulo.split(/(?<=\.) /).map((frase) => <span class="block text-balance">{frase}</span>)}
+          </h2>
+          <div class="mt-10 max-w-[46ch] space-y-4 text-xl leading-relaxed md:mt-14 md:text-2xl lg:ml-auto">
+            {site.sobreTexto.map((p) => <p>{p}</p>)}
+          </div>
+        </div>
+      </section>
+
+      <section id="ouvir" aria-label="Onde ouvir">
+        <ul class="divide-y divide-pistache/40">
+          {
+            site.links.map((link) => {
+              const Tag = link.url ? 'a' : 'div';
+              return (
+                <li>
+                  <Tag
+                    {...(link.url ? { href: link.url, target: '_blank', rel: 'noopener' } : {})}
+                    class:list={[
+                      'block px-6 py-10 md:px-10 md:py-14',
+                      link.url &&
+                        'transition-colors hover:bg-pistache hover:text-vinho focus-visible:-outline-offset-8',
+                    ]}
+                  >
+                    <span class="mx-auto flex max-w-7xl flex-col gap-2 md:flex-row md:items-baseline md:justify-between">
+                      <span class="font-display text-6xl leading-none md:text-8xl">{link.nome}</span>
+                      <span class="text-lg md:text-2xl">{link.url ? link.acao : 'Em breve'}</span>
+                    </span>
+                  </Tag>
+                </li>
+              );
+            })
+          }
+        </ul>
+      </section>
+
+      <section id="historia" class="bg-pistache px-6 py-20 text-vinho md:px-10 md:py-32">
+        <div class="mx-auto grid max-w-7xl gap-12 lg:grid-cols-2 lg:gap-20">
+          <div>
+            <h2 class="font-display text-5xl leading-[1.05] text-balance md:text-7xl">{site.historiaTitulo}</h2>
+            <p class="mt-6 max-w-[40ch] text-xl leading-relaxed md:text-2xl">{site.historiaTexto}</p>
+          </div>
+
+          <form id="form" action="https://api.web3forms.com/submit" method="POST" class="space-y-6">
+            <input type="hidden" name="access_key" value={site.web3formsKey} />
+            <input type="hidden" name="subject" value="Nova história pelo site do Gals & Gays" />
+            <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" />
+
+            <label class="block text-lg font-semibold">
+              Sua história ou pergunta
+              <textarea name="message" required rows="6" class={campo}></textarea>
+            </label>
+            <div class="grid gap-6 sm:grid-cols-2">
+              <label class="block text-lg font-semibold">
+                Seu nome (opcional)
+                <input name="name" autocomplete="name" class={campo} />
+              </label>
+              <label class="block text-lg font-semibold">
+                Seu e-mail (opcional)
+                <input type="email" name="email" autocomplete="email" class={campo} />
+              </label>
+            </div>
+            <label class="flex items-center gap-3 text-lg">
+              <input type="checkbox" name="anonimo" value="Sim, não falar o nome" class="size-6 shrink-0 accent-vinho" />
+              Não falem meu nome no episódio
+            </label>
+            <button class:list={[botao, 'bg-vinho text-pistache hover:bg-black disabled:opacity-60']}>
+              Mandar história
+            </button>
+            <p id="aviso" role="status" class="min-h-7 text-lg font-semibold"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const form = document.querySelector<HTMLFormElement>('#form')!;
+      const aviso = document.querySelector<HTMLParagraphElement>('#aviso')!;
+      const enviar = form.querySelector('button')!;
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const dados = Object.fromEntries([...new FormData(form)].filter(([, valor]) => valor !== ''));
+
+        if (!dados.access_key) {
+          aviso.textContent = 'Falta colocar a chave do Web3Forms no site.ts.';
+          return;
+        }
+
+        enviar.disabled = true;
+        aviso.textContent = 'Mandando...';
+        try {
+          const res = await fetch(form.action, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify(dados),
+          });
+          if (!res.ok) throw new Error(String(res.status));
+          form.reset();
+          aviso.textContent = 'Chegou! Obrigado por contar pra gente.';
+        } catch {
+          aviso.textContent = 'Não foi. Seu texto continua aqui, confira a internet e tente de novo.';
+        } finally {
+          enviar.disabled = false;
+        }
+      });
+    </script>
+  </body>
+</html>
