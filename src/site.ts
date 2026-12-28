@@ -15,9 +15,10 @@ export const site = {
 
   // Link vazio ('') aparece como "Em breve"
   links: [
-    { nome: 'YouTube', acao: 'Assista aos episódios', url: 'https://www.youtube.com/' },
+    { nome: 'YouTube', acao: 'Assista aos episódios', url: '' },
     { nome: 'Spotify', acao: 'Ouça os episódios', url: '' },
-    { nome: 'TikTok', acao: 'Veja os cortes', url: 'https://www.tiktok.com/' },
+    { nome: 'TikTok', acao: 'Veja os cortes', url: 'https://www.tiktok.com/@galsgayspodcast' },
+    { nome: 'Instagram', acao: 'Siga a gente', url: 'https://www.instagram.com/galsgayspodcast' },
   ],
 
   historiaTitulo: 'Agora conta a sua.',
