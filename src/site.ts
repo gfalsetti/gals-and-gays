@@ -24,6 +24,9 @@ export const site = {
   historiaTitulo: 'Agora conta a sua.',
   historiaTexto: 'Uma história com a sua gal, com o seu gay, ou uma pergunta pra gente. Pode aparecer num episódio.',
 
+  historiaAviso: 'Sua mensagem chega no nosso e-mail pelo Web3Forms. A gente usa só pra ler, responder e, talvez, contar no podcast.',
+  email: 'galsgayspodcast@gmail.com',
+
   // Chave gratuita criada em web3forms.com com o e-mail do podcast
   web3formsKey: '',
 };

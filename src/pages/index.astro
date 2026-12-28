@@ -94,6 +94,12 @@ const botao = 'rounded-full px-8 py-4 text-lg font-semibold transition-colors';
           <div>
             <h2 class="font-display text-5xl leading-[1.05] text-balance md:text-7xl">{site.historiaTitulo}</h2>
             <p class="mt-6 max-w-[40ch] text-xl leading-relaxed md:text-2xl">{site.historiaTexto}</p>
+            <p class="mt-6 text-lg md:text-xl">
+              Se preferir, escreve pra gente:
+              <a href={`mailto:${site.email}`} class="block w-fit font-semibold underline underline-offset-4 hover:text-black">
+                {site.email}
+              </a>
+            </p>
           </div>
 
           <form id="form" action="https://api.web3forms.com/submit" method="POST" class="space-y-6">
@@ -119,6 +125,7 @@ const botao = 'rounded-full px-8 py-4 text-lg font-semibold transition-colors';
               <input type="checkbox" name="anonimo" value="Sim, não falar o nome" class="size-6 shrink-0 accent-vinho" />
               Não falem meu nome no episódio
             </label>
+            <p class="max-w-[55ch]">{site.historiaAviso}</p>
             <button class:list={[botao, 'bg-vinho text-pistache hover:bg-black disabled:opacity-60']}>
               Mandar história
             </button>
@@ -138,7 +145,7 @@ const botao = 'rounded-full px-8 py-4 text-lg font-semibold transition-colors';
         const dados = Object.fromEntries([...new FormData(form)].filter(([, valor]) => valor !== ''));
 
         if (!dados.access_key) {
-          aviso.textContent = 'Falta colocar a chave do Web3Forms no site.ts.';
+          aviso.textContent = 'O formulário ainda não está ligado. Por enquanto, escreve pro nosso e-mail.';
           return;
         }
 
